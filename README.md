@@ -9,6 +9,8 @@ MH6211_group_assignment/
 ├── code/
 │   ├── ncaa_feature_correlation_analysis.R
 │   └── descriptive_statistics_analysis.R
+├── report/
+│   └── descriptive_analysis_summary.md
 ├── result/
 │   ├── correlation_men.csv
 │   ├── correlation_women.csv
@@ -62,6 +64,10 @@ MH6211_group_assignment/
 - `descriptive_statistics.xlsx`：上述结果的格式化 Excel 汇总，另含统计口径说明。
 
 每个变量表包含 `N`、`Missing`、`MissingPct`、`Mean`、`SD`、`Min`、`Q1`、`Median`、`Q3` 和 `Max`，并报告 `Outcome=0/1` 组内均值以及两组均值差。`ValueOrder` 保留可直接建模数据中按 `CorrValue` 排列的变量顺序。组间均值只作描述，不代表因果关系，也不用于删除低相关变量。
+
+### 描述性分析文字结论
+
+三个数据集均无缺失值和完全重复行，Outcome 两类比例接近 1:1。男子比赛中 Seed 和 Massey 排名差异最突出；女子比赛中 SOS、净胜分和净效率差异最突出；男女共有特征中，PointDiff、NetEff、SOS、Elo 和 WinPct 的方向最稳定。完整的分组均值、指标解释、建模含义和数据泄漏检查见 [`report/descriptive_analysis_summary.md`](report/descriptive_analysis_summary.md)。
 
 ## R 环境
 
