@@ -7,8 +7,8 @@
 #   - Beam width: 5 unique subsets.
 #   - Floating step: conditionally remove a selected feature when removal lowers
 #     OOF Brier, then rerank the beam.
-#   - Early stopping: stop a single-feature forward step when improvement is
-#     less than 0.001, unless Pairwise rescue improves Brier by at least 0.001.
+#   - Early stopping: use NCAA_SFFS_MIN_IMPROVEMENT (default 0.001) for both
+#     single-feature forward acceptance and Pairwise-rescue acceptance.
 #   - 2025 is frozen until the feature set and search settings are finalized.
 #   - 2026 has no Outcome and is used only for final probability generation.
 
@@ -16,6 +16,14 @@ options(stringsAsFactors = FALSE)
 
 SFFS_OUTPUT_DIR <- Sys.getenv("NCAA_SFFS_OUTPUT_DIR", unset = "result")
 dir.create(SFFS_OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
+SFFS_RUN_TAG <- Sys.getenv("NCAA_SFFS_RUN_TAG", unset = "")
+if (nzchar(SFFS_RUN_TAG) && !grepl("^[A-Za-z0-9_]+$", SFFS_RUN_TAG)) {
+  stop("NCAA_SFFS_RUN_TAG may contain only letters, numbers, and underscores.", call. = FALSE)
+}
+SFFS_FILE_PREFIX <- paste0(
+  "men_sffs",
+  if (nzchar(SFFS_RUN_TAG)) paste0("_", SFFS_RUN_TAG) else ""
+)
 
 # Rebuild all Team-Season features from the original competition CSV files.
 Sys.setenv(NCAA_OUTPUT_DIR = SFFS_OUTPUT_DIR)
@@ -32,7 +40,15 @@ VALIDATION_SEASON <- 2025L
 TEST_SEASON <- 2026L
 MIN_INITIAL_TRAIN_SEASONS <- 2L
 BEAM_WIDTH <- 5L
-EARLY_STOPPING_MIN_IMPROVEMENT <- 0.001
+EARLY_STOPPING_MIN_IMPROVEMENT <- as.numeric(Sys.getenv(
+  "NCAA_SFFS_MIN_IMPROVEMENT",
+  unset = "0.001"
+))
+if (length(EARLY_STOPPING_MIN_IMPROVEMENT) != 1L ||
+    !is.finite(EARLY_STOPPING_MIN_IMPROVEMENT) ||
+    EARLY_STOPPING_MIN_IMPROVEMENT <= 0) {
+  stop("NCAA_SFFS_MIN_IMPROVEMENT must be one positive number.", call. = FALSE)
+}
 FLOATING_MIN_IMPROVEMENT <- 1e-12
 EXACT_REDUNDANCY_TOLERANCE <- 1e-8
 MAX_SEARCH_ITERATIONS <- 30L
@@ -491,7 +507,11 @@ for (iteration in seq_len(MAX_SEARCH_ITERATIONS)) {
     forward_accepted,
     length(forward_states),
     if (forward_accepted) {
-      "Accepted: OOF Brier improvement met the 0.001 threshold"
+      paste0(
+        "Accepted: OOF Brier improvement met the ",
+        EARLY_STOPPING_MIN_IMPROVEMENT,
+        " threshold"
+      )
     } else {
       "Not accepted: trigger Pairwise rescue"
     }
@@ -513,7 +533,11 @@ for (iteration in seq_len(MAX_SEARCH_ITERATIONS)) {
 
   pair_states <- expand_states(beam, add_count = 2L)
   if (length(pair_states) == 0L) {
-    stop_reason <- "Single-feature improvement was below 0.001 and no feature pair remained"
+    stop_reason <- paste0(
+      "Single-feature improvement was below ",
+      EARLY_STOPPING_MIN_IMPROVEMENT,
+      " and no feature pair remained"
+    )
     break
   }
   pair_beam <- rank_states(pair_states)
@@ -531,7 +555,11 @@ for (iteration in seq_len(MAX_SEARCH_ITERATIONS)) {
     pair_accepted,
     length(pair_states),
     if (pair_accepted) {
-      "Accepted: paired addition met the 0.001 threshold"
+      paste0(
+        "Accepted: paired addition met the ",
+        EARLY_STOPPING_MIN_IMPROVEMENT,
+        " threshold"
+      )
     } else {
       "Stopped: neither a single feature nor a feature pair met the threshold"
     }
@@ -893,13 +921,14 @@ setcolorder(evaluated_subsets, c(
 
 config <- data.table(
   Parameter = c(
-    "Train", "Expanding CV held-out seasons", "Frozen Validation", "Test",
+    "Run tag", "Train", "Expanding CV held-out seasons", "Frozen Validation", "Test",
     "Initial model", "Primary metric", "Beam width",
     "Early-stopping minimum improvement", "Pairwise rescue",
     "Floating deletion threshold", "Starting candidates",
     "Dropped exact redundancies", "Search result", "Stop reason"
   ),
   Value = c(
+    if (nzchar(SFFS_RUN_TAG)) SFFS_RUN_TAG else "default",
     "2017-2024; 2020 has no tournament Outcome",
     paste(validation_fold_seasons, collapse = ", "),
     "2025; never used by search, beam ranking, stopping, rescue, or tuning",
@@ -908,7 +937,11 @@ config <- data.table(
     PRIMARY_METRIC,
     as.character(BEAM_WIDTH),
     as.character(EARLY_STOPPING_MIN_IMPROVEMENT),
-    "When single-add improvement <0.001, test every remaining feature pair; accept only if improvement >=0.001",
+    paste0(
+      "When single-add improvement <", EARLY_STOPPING_MIN_IMPROVEMENT,
+      ", test every remaining feature pair; accept only if improvement >=",
+      EARLY_STOPPING_MIN_IMPROVEMENT
+    ),
     as.character(FLOATING_MIN_IMPROVEMENT),
     as.character(length(ALL_PREDICTORS)),
     paste(exact_redundancy$DroppedFeature, collapse = ", "),
@@ -918,21 +951,37 @@ config <- data.table(
 )
 
 output_tables <- list(
-  men_sffs_config.csv = config,
-  men_sffs_exact_redundancy.csv = exact_redundancy,
-  men_sffs_cv_folds.csv = cv_folds,
-  men_sffs_search_path.csv = search_path,
-  men_sffs_beam_history.csv = beam_history,
-  men_sffs_evaluated_subsets.csv = evaluated_subsets,
-  men_sffs_selected_features.csv = selected_feature_table,
-  men_sffs_selected_oof_season_brier.csv = selected_season_brier,
-  men_sffs_selected_oof_predictions.csv = selected_oof_predictions,
-  men_sffs_oof_benchmark_performance.csv = oof_benchmark_performance,
-  men_sffs_validation_2025_performance.csv = validation_performance,
-  men_sffs_validation_2025_predictions.csv = validation_predictions,
-  men_sffs_selected_coefficients.csv = selected_coefficients,
-  men_sffs_test_2026_predictions.csv = test_predictions
+  config,
+  exact_redundancy,
+  cv_folds,
+  search_path,
+  beam_history,
+  evaluated_subsets,
+  selected_feature_table,
+  selected_season_brier,
+  selected_oof_predictions,
+  oof_benchmark_performance,
+  validation_performance,
+  validation_predictions,
+  selected_coefficients,
+  test_predictions
 )
+names(output_tables) <- paste0(SFFS_FILE_PREFIX, c(
+  "_config.csv",
+  "_exact_redundancy.csv",
+  "_cv_folds.csv",
+  "_search_path.csv",
+  "_beam_history.csv",
+  "_evaluated_subsets.csv",
+  "_selected_features.csv",
+  "_selected_oof_season_brier.csv",
+  "_selected_oof_predictions.csv",
+  "_oof_benchmark_performance.csv",
+  "_validation_2025_performance.csv",
+  "_validation_2025_predictions.csv",
+  "_selected_coefficients.csv",
+  "_test_2026_predictions.csv"
+))
 
 for (file_name in names(output_tables)) {
   fwrite(
@@ -944,6 +993,8 @@ for (file_name in names(output_tables)) {
 }
 
 message("Beam-SFFS feature selection complete.")
+message("  Output prefix: ", SFFS_FILE_PREFIX)
+message("  Early-stopping minimum improvement: ", EARLY_STOPPING_MIN_IMPROVEMENT)
 message("  Candidate features after exact redundancy removal: ", length(CANDIDATE_FEATURES))
 message("  Expanding-window held-out seasons: ", paste(validation_fold_seasons, collapse = ", "))
 message("  Evaluated unique subsets: ", nrow(evaluated_subsets))

@@ -14,7 +14,8 @@ MH6211_group_assignment/
 ├── report/
 │   ├── descriptive_analysis_summary.md
 │   ├── men_baseline_analysis.md
-│   └── men_sffs_feature_selection.md
+│   ├── men_sffs_feature_selection.md
+│   └── men_sffs_threshold_0005.md
 ├── result/
 │   ├── correlation_men.csv
 │   ├── correlation_women.csv
@@ -39,7 +40,9 @@ MH6211_group_assignment/
 │   ├── men_sffs_selected_features.csv
 │   ├── men_sffs_validation_2025_performance.csv
 │   ├── men_sffs_test_2026_predictions.csv
-│   └── men_sffs_analysis.xlsx
+│   ├── men_sffs_analysis.xlsx
+│   ├── men_sffs_threshold_0005_*.csv
+│   └── men_sffs_threshold_0005_analysis.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
 ```
@@ -110,6 +113,12 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 
 完整搜索路径、Beam 历史、1,625 个已评估子集、逐赛季 Brier、冻结验证结果和 2026 预测保存在 `result/men_sffs_*.csv`，Excel 汇总为 `result/men_sffs_analysis.xlsx`。方法与结果解释见 [`report/men_sffs_feature_selection.md`](report/men_sffs_feature_selection.md)。
 
+#### 早停阈值 0.0005 的敏感性复跑
+
+在其余设置完全不变的情况下，将最小改善阈值从 `0.001` 降为 `0.0005` 后，SFFS 接纳了第四项 `AvgBlkDiff`，最终特征为 `MasseyStdDiff + OffEffDiff + ConferenceStrengthDiff + AvgBlkDiff`。总体 OOF Brier 为 0.200029，各赛季 Brier SD 为 0.019060；冻结 2025 Brier 为 0.163346。与 0.001 版本相比，OOF 和 2025 Brier 略有改善，但跨赛季稳定性略弱；2025 上仍由 Baseline 2 以 0.159408 排名第一。
+
+这次复跑的 14 份 CSV 使用 `result/men_sffs_threshold_0005_*.csv` 前缀，汇总工作簿为 `result/men_sffs_threshold_0005_analysis.xlsx`，完整说明见 [`report/men_sffs_threshold_0005.md`](report/men_sffs_threshold_0005.md)。原 0.001 文件均保留且未覆盖。
+
 ## R 环境
 
 目标环境：
@@ -169,6 +178,19 @@ source("code/men_sffs_feature_selection.R")
 ```
 
 脚本先核验并删除 exact redundancy，再执行 expanding-window OOF Brier 搜索。特征集确定后才读取 2025 Outcome 进行冻结验证，最后使用 2017–2025 重新拟合选定模型并生成 2026 的 2,278 个预测概率。CSV 是脚本直接输出；格式化 Excel 汇总随仓库提供。
+
+8. 用独立文件名复跑 `0.0005` 阈值：
+
+```r
+Sys.setenv(
+  NCAA_SFFS_OUTPUT_DIR = "result",
+  NCAA_SFFS_RUN_TAG = "threshold_0005",
+  NCAA_SFFS_MIN_IMPROVEMENT = "0.0005"
+)
+source("code/men_sffs_feature_selection.R")
+```
+
+`NCAA_SFFS_RUN_TAG` 只允许字母、数字和下划线。省略该变量和阈值变量时，脚本仍使用默认 `0.001` 并输出原 `men_sffs_*` 文件名。
 
 ## 数据说明
 

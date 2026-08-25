@@ -1,0 +1,16 @@
+﻿Parameter,Value
+Run tag,threshold_0005
+Train,2017-2024; 2020 has no tournament Outcome
+Expanding CV held-out seasons,"2019, 2021, 2022, 2023, 2024"
+Frozen Validation,"2025; never used by search, beam ranking, stopping, rescue, or tuning"
+Test,2026; no Outcome
+Initial model,Intercept-only logistic regression
+Primary metric,PooledOOFBrier
+Beam width,5
+Early-stopping minimum improvement,5e-04
+Pairwise rescue,"When single-add improvement <5e-04, test every remaining feature pair; accept only if improvement >=5e-04"
+Floating deletion threshold,1e-12
+Starting candidates,29
+Dropped exact redundancies,"AvgOppPtsDiff, DefEffDiff"
+Search result,4 features: MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff + AvgBlkDiff
+Stop reason,Best single and Pairwise-rescue improvements were both below 5e-04

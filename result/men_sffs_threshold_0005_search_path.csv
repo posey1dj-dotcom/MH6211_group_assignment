@@ -1,0 +1,8 @@
+﻿Iteration,Phase,Accepted,AddedFeatures,RemovedFeatures,FeatureCount,Features,PooledOOFBrier,ImprovementVsPreviousBest,CandidateSubsetsInPhase,Note
+0,Start,TRUE,"","",0,Intercept only,0.25132327,,1,Intercept-only logistic model
+1,Single-feature forward,TRUE,MasseyStdDiff,"",1,MasseyStdDiff,0.2060035221,0.0453197479,27,Accepted: OOF Brier improvement met the 5e-04 threshold
+2,Single-feature forward,TRUE,OffEffDiff,"",2,MasseyStdDiff + OffEffDiff,0.2027838562,0.0032196659,120,Accepted: OOF Brier improvement met the 5e-04 threshold
+3,Single-feature forward,TRUE,ConferenceStrengthDiff,"",3,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff,0.200592566,0.0021912902,115,Accepted: OOF Brier improvement met the 5e-04 threshold
+4,Single-feature forward,TRUE,AvgBlkDiff,"",4,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff + AvgBlkDiff,0.2000286194,0.0005639466,113,Accepted: OOF Brier improvement met the 5e-04 threshold
+5,Single-feature forward,FALSE,TempoDiff,"",5,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff + AvgBlkDiff + TempoDiff,0.1997681247,0.0002604946,110,Not accepted: trigger Pairwise rescue
+5,Pairwise rescue,FALSE,ORPctDiff + AvgRebDiff,"",6,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff + ORPctDiff + AvgBlkDiff + AvgRebDiff,0.1995958514,0.000432768,1160,Stopped: neither a single feature nor a feature pair met the threshold
