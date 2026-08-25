@@ -1,0 +1,6 @@
+﻿Split,StartSeason,EndSeason,Seasons,N,Outcome1Rate
+Full history,2003,2025,22,1449,0.5003450656
+Train,2017,2024,7,468,0.5128205128
+Validation,2025,2025,1,67,0.5820895522
+Final fit for 2026 predictions,2017,2025,8,535,0.5214953271
+Test prediction grid (no Outcome),2026,2026,1,2278,

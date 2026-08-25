@@ -1,0 +1,5 @@
+﻿Model,CandidateFeatureCount,Features,Purpose
+Baseline 0,0,None; fixed p=0.5,Weakest reference
+Baseline 1,1,SeedDiff,Simplest meaningful NCAA baseline
+Baseline 2,4,SeedDiff + NetEffDiff + SOSDiff + EloDiff,Compact multi-domain baseline selected without test outcomes
+Full Model,29,All 29 candidate features; exact linear dependencies removed before glm,Unpenalized logistic benchmark for feature-screening diagnostics

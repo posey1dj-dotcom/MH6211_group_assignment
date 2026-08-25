@@ -1,0 +1,5 @@
+﻿PairRank,Feature1,Feature2,Coupling,AnalysisModel,Feature,CoefficientPerTrainSD,OddsRatioPerTrainSD,StdError,ZValue,PValue,ValidationLogLoss,ValidationBrier,ValidationAUC,ValidationAccuracy,Recommendation
+1,MasseyMeanDiff,MasseyMedianDiff,0.9991354527,Univariate,MasseyMeanDiff,-1.2352557711,0.2907603848,0.1619700434,-7.6264458848,2.4e-14,0.5151870616,0.1726237234,0.8919413919,0.8059701493,Preferred representative for a reduced model
+1,MasseyMeanDiff,MasseyMedianDiff,0.9991354527,Univariate,MasseyMedianDiff,-1.2272054021,0.2931105603,0.1610502209,-7.6200168803,2.5e-14,0.5163370909,0.173180054,0.8882783883,0.8208955224,"Valid alone, but redundant with preferred feature"
+1,MasseyMeanDiff,MasseyMedianDiff,0.9991354527,Joint pair,MasseyMeanDiff,-3.5788197441,0.0279086181,3.4724867964,-1.0306215556,0.302718323644266,0.514668511,0.1723203242,0.891025641,0.7910447761,Retain if one representative is required
+1,MasseyMeanDiff,MasseyMedianDiff,0.9991354527,Joint pair,MasseyMedianDiff,2.340561289,10.3870650725,3.4618908319,0.6760933267,0.498981393334626,0.514668511,0.1723203242,0.891025641,0.7910447761,Remove from reduced unpenalized model; joint sign instability

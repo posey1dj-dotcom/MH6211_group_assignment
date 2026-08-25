@@ -8,9 +8,11 @@
 MH6211_group_assignment/
 ├── code/
 │   ├── ncaa_feature_correlation_analysis.R
-│   └── descriptive_statistics_analysis.R
+│   ├── descriptive_statistics_analysis.R
+│   └── men_baseline_logistic_analysis.R
 ├── report/
-│   └── descriptive_analysis_summary.md
+│   ├── descriptive_analysis_summary.md
+│   └── men_baseline_analysis.md
 ├── result/
 │   ├── correlation_men.csv
 │   ├── correlation_women.csv
@@ -23,7 +25,14 @@ MH6211_group_assignment/
 │   ├── descriptive_statistics_men.csv
 │   ├── descriptive_statistics_women.csv
 │   ├── descriptive_statistics_overall_shared_features.csv
-│   └── descriptive_statistics.xlsx
+│   ├── descriptive_statistics.xlsx
+│   ├── men_feature_correlation_train_2017_2024.csv
+│   ├── men_feature_pair_coupling_train_2017_2024.csv
+│   ├── men_high_coupling_logistic_analysis.csv
+│   ├── men_baseline_performance.csv
+│   ├── men_baseline_validation_2025_predictions.csv
+│   ├── men_baseline_test_2026_predictions.csv
+│   └── men_baseline_analysis.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
 ```
@@ -69,6 +78,18 @@ MH6211_group_assignment/
 
 三个数据集均无缺失值和完全重复行，Outcome 两类比例接近 1:1。男子比赛中 Seed 和 Massey 排名差异最突出；女子比赛中 SOS、净胜分和净效率差异最突出；男女共有特征中，PointDiff、NetEff、SOS、Elo 和 WinPct 的方向最稳定。完整的分组均值、指标解释、建模含义和数据泄漏检查见 [`report/descriptive_analysis_summary.md`](report/descriptive_analysis_summary.md)。
 
+### 男子 Baseline 逻辑回归
+
+时间切分固定为：
+
+- Train：2017–2024（2020 年 NCAA 锦标赛取消，因此无该年比赛）
+- Validation：2025
+- Test：2026（无 Outcome，只输出概率）
+
+Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validation 上，其 LogLoss 为 0.4859、AUC 为 0.8837，是当前四个候选模型中主要指标最优的模型。Full Model 从 29 个候选特征开始，经精确线性依赖检查后估计 27 项。
+
+相关性、特征间耦合、单因素/联合逻辑回归、模型表现、系数、筛选建议、2025 验证概率和 2026 测试概率分别输出到 `result/men_*.csv`，汇总工作簿为 `result/men_baseline_analysis.xlsx`。完整解释及泄漏检查见 [`report/men_baseline_analysis.md`](report/men_baseline_analysis.md)。
+
 ## R 环境
 
 目标环境：
@@ -110,6 +131,15 @@ source("code/descriptive_statistics_analysis.R")
 ```
 
 该脚本检查 `Outcome` 编码和预测变量类型，并重新生成四份描述性统计 CSV。仓库中的 `descriptive_statistics.xlsx` 是这些 CSV 的格式化汇总。
+
+6. 运行男子 Baseline 分析：
+
+```r
+Sys.setenv(NCAA_BASELINE_OUTPUT_DIR = "result")
+source("code/men_baseline_logistic_analysis.R")
+```
+
+该脚本会先重建基础特征，再用 2017–2024 Train 完成相关性和耦合分析，用 2025 Validation 比较模型，最后用 2017–2025 重新拟合并生成 2026 男子种子队的 2,278 个潜在对阵概率。CSV 是脚本直接输出；格式化 Excel 汇总随仓库提供。
 
 ## 数据说明
 

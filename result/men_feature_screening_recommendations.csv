@@ -1,0 +1,5 @@
+﻿Feature,Decision,Reason
+MasseyMeanDiff,Retain as representative,Top coupled pair (Coupling=0.9991); slightly better standalone validation LogLoss/AUC.
+MasseyMedianDiff,Remove only from a reduced unpenalized model,"Near-perfect coupling with MasseyMeanDiff; valid and significant alone, but joint coefficients are unstable."
+AvgOppPtsDiff,Dropped from unpenalized Full Model,Exact linear dependency detected by QR rank audit; not a negative standalone effect.
+DefEffDiff,Dropped from unpenalized Full Model,Exact linear dependency detected by QR rank audit; not a negative standalone effect.
