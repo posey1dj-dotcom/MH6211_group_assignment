@@ -7,7 +7,8 @@
 ```text
 MH6211_group_assignment/
 ├── code/
-│   └── ncaa_feature_correlation_analysis.R
+│   ├── ncaa_feature_correlation_analysis.R
+│   └── descriptive_statistics_analysis.R
 ├── result/
 │   ├── correlation_men.csv
 │   ├── correlation_women.csv
@@ -15,7 +16,12 @@ MH6211_group_assignment/
 │   ├── model_data_men.csv
 │   ├── model_data_women.csv
 │   ├── model_data_overall_shared_features.csv
-│   └── model_variable_meanings.csv
+│   ├── model_variable_meanings.csv
+│   ├── descriptive_dataset_overview.csv
+│   ├── descriptive_statistics_men.csv
+│   ├── descriptive_statistics_women.csv
+│   ├── descriptive_statistics_overall_shared_features.csv
+│   └── descriptive_statistics.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
 ```
@@ -46,6 +52,16 @@ MH6211_group_assignment/
 模型数据第一列为 `Outcome`，后续预测变量严格按照 CorrValue 从高到低排列。数据中不包含 TeamID、比赛比分等可能被模型误用的字段，也不含缺失值。
 
 `model_variable_meanings.csv` 提供三个模型数据表中全部变量的中文含义。
+
+### 描述性统计
+
+- `descriptive_dataset_overview.csv`：三份建模数据的比赛数、预测变量数、缺失单元格、重复行以及 `Outcome=0/1` 的数量和比例。
+- `descriptive_statistics_men.csv`：男子预测变量的描述性统计。
+- `descriptive_statistics_women.csv`：女子预测变量的描述性统计。
+- `descriptive_statistics_overall_shared_features.csv`：男女合并共有预测变量的描述性统计。
+- `descriptive_statistics.xlsx`：上述结果的格式化 Excel 汇总，另含统计口径说明。
+
+每个变量表包含 `N`、`Missing`、`MissingPct`、`Mean`、`SD`、`Min`、`Q1`、`Median`、`Q3` 和 `Max`，并报告 `Outcome=0/1` 组内均值以及两组均值差。`ValueOrder` 保留可直接建模数据中按 `CorrValue` 排列的变量顺序。组间均值只作描述，不代表因果关系，也不用于删除低相关变量。
 
 ## R 环境
 
@@ -79,6 +95,15 @@ source("code/ncaa_feature_correlation_analysis.R")
 ```
 
 脚本会先检查原始 CSV 字段，再重新生成全部相关性结果与模型数据。
+
+5. 在模型数据生成后，运行描述性统计脚本：
+
+```r
+Sys.setenv(NCAA_MODEL_DATA_DIR = "result", NCAA_OUTPUT_DIR = "result")
+source("code/descriptive_statistics_analysis.R")
+```
+
+该脚本检查 `Outcome` 编码和预测变量类型，并重新生成四份描述性统计 CSV。仓库中的 `descriptive_statistics.xlsx` 是这些 CSV 的格式化汇总。
 
 ## 数据说明
 

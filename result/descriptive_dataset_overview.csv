@@ -1,0 +1,4 @@
+﻿Dataset,Observations,Predictors,MissingCells,DuplicateRows,Outcome0Count,Outcome0Pct,Outcome1Count,Outcome1Pct
+Men,1449,29,0,0,724,0.4996549344,725,0.5003450656
+Women,961,24,0,0,476,0.4953173777,485,0.5046826223
+Overall shared features,2410,24,0,0,1200,0.4979253112,1210,0.5020746888

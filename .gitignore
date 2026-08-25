@@ -6,5 +6,7 @@
 .r-lib/
 renv/library/
 renv/staging/
+.codex_tmp/
+*.inspect.ndjson
 data/
 *.zip
