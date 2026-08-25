@@ -1,0 +1,6 @@
+﻿BrierRank,Model,FeatureCount,Features,PooledOOFBrier,MeanSeasonBrier,SDSeasonBrier,MinSeasonBrier,MaxSeasonBrier,FoldCount,OOFN,Valid,FailureReason
+1,Beam-SFFS Selected,3,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff,0.200592566,0.2006039034,0.0174450666,0.1713456095,0.2184199738,5,334,TRUE,""
+2,Baseline 1,1,SeedDiff,0.2078271961,0.2078730034,0.0180256896,0.1793009574,0.2231726235,5,334,TRUE,""
+3,Baseline 2,4,SeedDiff + NetEffDiff + SOSDiff + EloDiff,0.2079250506,0.2079496535,0.0215899421,0.1735926429,0.2259271089,5,334,TRUE,""
+4,Intercept Only,0,Intercept only,0.25132327,0.2513201007,0.0035100233,0.2474938739,0.2567056877,5,334,TRUE,""
+5,Full 27,27,SeedDiff + MasseyStdDiff + MasseyMeanDiff + MasseyMedianDiff + MasseyMinDiff + PointDiffDiff + NetEffDiff + SOSDiff + ConferenceStrengthDiff + OffEffDiff + EloDiff + WinPctDiff + AvgAstDiff + AvgPtsDiff + ORPctDiff + FGPctDiff + eFGPctDiff + AvgBlkDiff + AvgRebDiff + TORateDiff + ThreePPctDiff + FTPctDiff + AvgStlDiff + FTRateDiff + DRPctDiff + RecentFormDiff + TempoDiff,0.2651244765,0.2650277042,0.0515295046,0.2327057324,0.3557557158,5,334,TRUE,""

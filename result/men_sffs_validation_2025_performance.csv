@@ -1,0 +1,6 @@
+﻿BrierRank,Model,FeatureCount,Features,N,Outcome1Rate,Brier,LogLoss,AUC,Accuracy
+1,Baseline 2,4,SeedDiff + NetEffDiff + SOSDiff + EloDiff,67,0.5820895522,0.1594084391,0.485894183,0.8836996337,0.7611940299
+2,Full 27,27,SeedDiff + MasseyStdDiff + MasseyMeanDiff + MasseyMedianDiff + MasseyMinDiff + PointDiffDiff + NetEffDiff + SOSDiff + ConferenceStrengthDiff + OffEffDiff + EloDiff + WinPctDiff + AvgAstDiff + AvgPtsDiff + ORPctDiff + FGPctDiff + eFGPctDiff + AvgBlkDiff + AvgRebDiff + TORateDiff + ThreePPctDiff + FTPctDiff + AvgStlDiff + FTRateDiff + DRPctDiff + RecentFormDiff + TempoDiff,67,0.5820895522,0.16359907,0.4906336926,0.8434065934,0.7462686567
+3,Beam-SFFS Selected,3,MasseyStdDiff + ConferenceStrengthDiff + OffEffDiff,67,0.5820895522,0.1662406879,0.5012048085,0.8543956044,0.776119403
+4,Baseline 1,1,SeedDiff,67,0.5820895522,0.1664503691,0.50597043,0.8736263736,0.7910447761
+5,Intercept Only,0,Intercept only,67,0.5820895522,0.2480595052,0.6892653762,0.5,0.5820895522

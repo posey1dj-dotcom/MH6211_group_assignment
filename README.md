@@ -9,10 +9,12 @@ MH6211_group_assignment/
 ├── code/
 │   ├── ncaa_feature_correlation_analysis.R
 │   ├── descriptive_statistics_analysis.R
-│   └── men_baseline_logistic_analysis.R
+│   ├── men_baseline_logistic_analysis.R
+│   └── men_sffs_feature_selection.R
 ├── report/
 │   ├── descriptive_analysis_summary.md
-│   └── men_baseline_analysis.md
+│   ├── men_baseline_analysis.md
+│   └── men_sffs_feature_selection.md
 ├── result/
 │   ├── correlation_men.csv
 │   ├── correlation_women.csv
@@ -32,7 +34,12 @@ MH6211_group_assignment/
 │   ├── men_baseline_performance.csv
 │   ├── men_baseline_validation_2025_predictions.csv
 │   ├── men_baseline_test_2026_predictions.csv
-│   └── men_baseline_analysis.xlsx
+│   ├── men_baseline_analysis.xlsx
+│   ├── men_sffs_search_path.csv
+│   ├── men_sffs_selected_features.csv
+│   ├── men_sffs_validation_2025_performance.csv
+│   ├── men_sffs_test_2026_predictions.csv
+│   └── men_sffs_analysis.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
 ```
@@ -90,6 +97,19 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 
 相关性、特征间耦合、单因素/联合逻辑回归、模型表现、系数、筛选建议、2025 验证概率和 2026 测试概率分别输出到 `result/men_*.csv`，汇总工作簿为 `result/men_baseline_analysis.xlsx`。完整解释及泄漏检查见 [`report/men_baseline_analysis.md`](report/men_baseline_analysis.md)。
 
+### 男子 Beam-SFFS 特征选择
+
+改进特征选择流程首先移除两项 exact redundancy，将候选池从 29 项降至 27 项，然后从 intercept-only logistic regression 开始搜索：
+
+- 2017–2024 内部使用 expanding-window season CV；held-out 赛季依次为 2019、2021、2022、2023 和 2024。
+- 主指标为所有 held-out prediction 合并后的总体 OOF Brier Score。
+- SFFS 使用 `beam width = 5`；单特征改善 `<0.001` 时触发 Pairwise rescue，成对改善仍 `<0.001` 时停止。
+- 2025 在搜索、Beam 排名、早停、rescue 和调参阶段完全冻结。
+
+最终选择 `MasseyStdDiff + OffEffDiff + ConferenceStrengthDiff`，总体 OOF Brier 为 0.200593，各赛季 Brier 标准差为 0.017445。冻结的 2025 Brier 为 0.166241；原 Baseline 2 在 2025 上仍以 0.159408 排名第一，因此报告分别陈述“OOF 搜索胜者”和“2025 Validation 胜者”。
+
+完整搜索路径、Beam 历史、1,625 个已评估子集、逐赛季 Brier、冻结验证结果和 2026 预测保存在 `result/men_sffs_*.csv`，Excel 汇总为 `result/men_sffs_analysis.xlsx`。方法与结果解释见 [`report/men_sffs_feature_selection.md`](report/men_sffs_feature_selection.md)。
+
 ## R 环境
 
 目标环境：
@@ -140,6 +160,15 @@ source("code/men_baseline_logistic_analysis.R")
 ```
 
 该脚本会先重建基础特征，再用 2017–2024 Train 完成相关性和耦合分析，用 2025 Validation 比较模型，最后用 2017–2025 重新拟合并生成 2026 男子种子队的 2,278 个潜在对阵概率。CSV 是脚本直接输出；格式化 Excel 汇总随仓库提供。
+
+7. 运行男子 Beam-SFFS 特征选择：
+
+```r
+Sys.setenv(NCAA_SFFS_OUTPUT_DIR = "result")
+source("code/men_sffs_feature_selection.R")
+```
+
+脚本先核验并删除 exact redundancy，再执行 expanding-window OOF Brier 搜索。特征集确定后才读取 2025 Outcome 进行冻结验证，最后使用 2017–2025 重新拟合选定模型并生成 2026 的 2,278 个预测概率。CSV 是脚本直接输出；格式化 Excel 汇总随仓库提供。
 
 ## 数据说明
 
