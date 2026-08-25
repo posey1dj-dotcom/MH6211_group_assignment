@@ -1,0 +1,31 @@
+VariableName,UsedIn,Meaning
+Outcome,男子、女子、Overall,比赛结果标签：Team1 为较小 TeamID；Outcome=1 表示 Team1 获胜；Outcome=0 表示 Team2 获胜。
+SeedDiff,仅男子,Team1 的男子 NCAA 数字种子减去 Team2 的数字种子；种子数字越小通常代表赛前排名越高。
+MasseyMeanDiff,仅男子,Team1 在 NCAA 开赛前各 Massey 排名系统最新排名的平均值减去 Team2 的平均值；数值越小通常排名越高。
+MasseyMedianDiff,仅男子,Team1 在 NCAA 开赛前各 Massey 排名系统最新排名的中位数减去 Team2 的中位数。
+MasseyStdDiff,仅男子,Team1 在 NCAA 开赛前各 Massey 排名系统最新排名的标准差减去 Team2 的标准差；标准差反映不同排名系统之间的分歧程度。
+MasseyMinDiff,仅男子,Team1 在 NCAA 开赛前各 Massey 排名系统最新排名中的最小值减去 Team2 的最小值；最小值代表该队获得的最高排名。
+PointDiffDiff,男子、女子、Overall,Team1 的常规赛场均净胜分减去 Team2 的常规赛场均净胜分。
+NetEffDiff,男子、女子、Overall,Team1 的常规赛每百回合净效率减去 Team2 的净效率；净效率等于进攻效率减防守效率。
+SOSDiff,男子、女子、Overall,Team1 的常规赛赛程强度减去 Team2 的赛程强度；赛程强度为所有常规赛对手赛季末 Elo 的平均值。
+ConferenceStrengthDiff,男子、女子、Overall,Team1 所属联盟强度减去 Team2 所属联盟强度；联盟强度为同赛季同联盟其他球队的平均净效率。
+EloDiff,男子、女子、Overall,Team1 的常规赛结束时 Elo 评分减去 Team2 的 Elo 评分。
+OffEffDiff,男子、女子、Overall,Team1 的常规赛进攻效率减去 Team2 的进攻效率；进攻效率为每百回合得分。
+WinPctDiff,男子、女子、Overall,Team1 的常规赛胜率减去 Team2 的常规赛胜率。
+DefEffDiff,男子、女子、Overall,Team1 的常规赛防守效率减去 Team2 的防守效率；防守效率为每百回合失分且数值越低通常越好。
+AvgPtsDiff,男子、女子、Overall,Team1 的常规赛场均得分减去 Team2 的常规赛场均得分。
+ORPctDiff,男子、女子、Overall,Team1 的常规赛进攻篮板率减去 Team2 的进攻篮板率；进攻篮板率为 OR 除以 OR 与对手 DR 之和。
+AvgAstDiff,男子、女子、Overall,Team1 的常规赛场均助攻减去 Team2 的常规赛场均助攻。
+AvgBlkDiff,男子、女子、Overall,Team1 的常规赛场均盖帽减去 Team2 的常规赛场均盖帽。
+FGPctDiff,男子、女子、Overall,Team1 的常规赛投篮命中率减去 Team2 的投篮命中率；投篮命中率为 FGM 除以 FGA。
+AvgRebDiff,男子、女子、Overall,Team1 的常规赛场均总篮板减去 Team2 的常规赛场均总篮板；总篮板等于进攻篮板加防守篮板。
+TORateDiff,男子、女子、Overall,Team1 的常规赛失误率减去 Team2 的失误率；失误率为失误数除以估算回合数且数值越低通常越好。
+eFGPctDiff,男子、女子、Overall,Team1 的常规赛有效投篮命中率减去 Team2 的有效投篮命中率；eFG%=(FGM+0.5×FGM3)/FGA。
+AvgOppPtsDiff,男子、女子、Overall,Team1 的常规赛场均对手得分减去 Team2 的常规赛场均对手得分；数值越低通常代表失分越少。
+ThreePPctDiff,男子、女子、Overall,Team1 的常规赛三分命中率减去 Team2 的三分命中率；三分命中率为 FGM3 除以 FGA3。
+AvgStlDiff,男子、女子、Overall,Team1 的常规赛场均抢断减去 Team2 的常规赛场均抢断。
+FTRateDiff,男子、女子、Overall,Team1 的常规赛罚球率减去 Team2 的罚球率；罚球率为 FTA 除以 FGA。
+FTPctDiff,男子、女子、Overall,Team1 的常规赛罚球命中率减去 Team2 的罚球命中率；罚球命中率为 FTM 除以 FTA。
+RecentFormDiff,男子、女子、Overall,Team1 的最近状态减去 Team2 的最近状态；最近状态定义为最后 10 场常规赛胜率。
+DRPctDiff,男子、女子、Overall,Team1 的常规赛防守篮板率减去 Team2 的防守篮板率；防守篮板率为 DR 除以 DR 与对手 OR 之和。
+TempoDiff,男子、女子、Overall,Team1 的常规赛场均估算回合数减去 Team2 的场均估算回合数；该变量反映比赛节奏。
