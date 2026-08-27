@@ -2,6 +2,19 @@
 
 本项目基于 Kaggle `March Machine Learning Mania 2026` 数据，构造男子与女子 NCAA 篮球队的 Team-Season 特征，并分析历史淘汰赛中各特征差值与比赛结果的相关性。
 
+## ⭐ 后续建模请直接下载这四张表
+
+> **这是两套 Beam-SFFS 阈值方案最终选中特征的独立建模数据。** 请选择其中一个方案，并同时下载该方案的 Train + Validation 表和 2026 Test 表。
+
+| 方案 | 入选特征 | Train + Validation | 2026 Test |
+|---|---|---|---|
+| **阈值 0.001（3 个特征）** | `MasseyStdDiff`、`OffEffDiff`、`ConferenceStrengthDiff` | **[下载训练与验证数据](result/men_sffs_threshold_001_train_validation.csv)** | **[下载 2026 测试数据](result/men_sffs_threshold_001_test_2026.csv)** |
+| **阈值 0.0005（4 个特征）** | `MasseyStdDiff`、`OffEffDiff`、`ConferenceStrengthDiff`、`AvgBlkDiff` | **[下载训练与验证数据](result/men_sffs_threshold_0005_train_validation.csv)** | **[下载 2026 测试数据](result/men_sffs_threshold_0005_test_2026.csv)** |
+
+辅助文件：**[方案对照表](result/men_sffs_scheme_guide.csv)**、**[入选变量含义](result/men_sffs_selected_feature_dictionary.csv)**、**[Excel 汇总工作簿](result/men_sffs_selected_feature_datasets.xlsx)**。
+
+**建模规则：**只把名称以 `Diff` 结尾的列作为预测变量。`Outcome` 是历史比赛标签（1 = Team1 获胜，0 = Team1 失败）；2026 Test 表没有 `Outcome`。`Scheme`、阈值、赛季、Split、ID 和 TeamID 均为标识或元数据，不作为预测变量。
+
 ## 仓库结构
 
 ```text
