@@ -6,6 +6,10 @@
 
 > **这是两套 Beam-SFFS 阈值方案最终选中特征的独立建模数据。** 请选择其中一个方案，并同时下载该方案的 Train + Validation 表和 2026 Test 表。
 
+### 📦 [一键下载全部建模数据（ZIP）](result/MH6211_men_SFFS_model_ready_data.zip)
+
+该压缩包已包含四张 CSV、两套方案说明、变量字典、Excel 汇总和 `README_FIRST.md` 使用说明，适合直接转发给后续建模同学。
+
 | 方案 | 入选特征 | Train + Validation | 2026 Test |
 |---|---|---|---|
 | **阈值 0.001（3 个特征）** | `MasseyStdDiff`、`OffEffDiff`、`ConferenceStrengthDiff` | **[下载训练与验证数据](result/men_sffs_threshold_001_train_validation.csv)** | **[下载 2026 测试数据](result/men_sffs_threshold_001_test_2026.csv)** |
