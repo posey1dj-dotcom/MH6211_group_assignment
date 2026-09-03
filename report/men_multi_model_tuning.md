@@ -121,6 +121,7 @@
 - `men_model_tuning_final_selection.csv`：最终模型及选择规则。
 - `men_model_tuning_submission_2026.csv`：最终 2,278 行 `ID, Pred` 结果。
 - `men_model_tuning_environment.csv`：R 和包版本审计。
+- `MH6211_men_multi_model_tuning_results.zip`：可直接转发的一层目录结果包。
 
 GitHub 同时保存三份逐场预测的 `.csv.gz` 压缩版；解压后与对应 CSV 内容一致，便于在仓库中下载和传递。
 

@@ -10,6 +10,10 @@
 
 该压缩包已包含四张 CSV、两套方案说明、变量字典、Excel 汇总和 `README_FIRST.md` 使用说明，适合直接转发给后续建模同学。
 
+### 🏆 [一键下载男子多模型调优结果包（ZIP）](result/MH6211_men_multi_model_tuning_results.zip)
+
+该压缩包包含两套 SFFS 输入表、完整 R 脚本、467 个配置结果、Excel 汇总、冻结验证指标及最终 2026 概率，全部为一层目录。
+
 | 方案 | 入选特征 | Train + Validation | 2026 Test |
 |---|---|---|---|
 | **阈值 0.001（3 个特征）** | `MasseyStdDiff`、`OffEffDiff`、`ConferenceStrengthDiff` | **[下载训练与验证数据](result/men_sffs_threshold_001_train_validation.csv)** | **[下载 2026 测试数据](result/men_sffs_threshold_001_test_2026.csv)** |
@@ -166,7 +170,7 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 
 最终 OOF 冠军为阈值 0.001 的 `0.50 × ElasticNetLinear + 0.50 × XGBoost`，使用 `MasseyStdDiff + OffEffDiff + ConferenceStrengthDiff`。其总体 OOF Brier 为 **0.195980**，相对同特征 Logistic 改善 **0.004613**，超过 `0.001` 实用改善门槛；冻结 2025 Brier 为 **0.179359**。最终用 2017–2025 重拟合后生成 2,278 条 2026 候选对阵概率。
 
-核心输出为 `result/men_model_tuning_best_by_model.csv`、`result/men_model_tuning_validation_2025_performance.csv`、`result/men_model_tuning_final_selection.csv` 和可直接提交的 `result/men_model_tuning_submission_2026.csv`；全部结果汇总在 `result/men_multi_model_tuning.xlsx`。三份较大的逐场预测另提供 `.csv.gz` 压缩版，便于 GitHub 下载。完整方法、参数、排名与泄漏检查见 [`report/men_multi_model_tuning.md`](report/men_multi_model_tuning.md)。
+核心输出为 `result/men_model_tuning_best_by_model.csv`、`result/men_model_tuning_validation_2025_performance.csv`、`result/men_model_tuning_final_selection.csv` 和可直接提交的 `result/men_model_tuning_submission_2026.csv`；全部结果汇总在 `result/men_multi_model_tuning.xlsx`。三份较大的逐场预测另提供 `.csv.gz` 压缩版，便于 GitHub 下载；可转发的完整结果包为 `result/MH6211_men_multi_model_tuning_results.zip`。完整方法、参数、排名与泄漏检查见 [`report/men_multi_model_tuning.md`](report/men_multi_model_tuning.md)。
 
 ## R 环境
 
