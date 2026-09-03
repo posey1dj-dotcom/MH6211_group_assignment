@@ -1,0 +1,8 @@
+﻿Scheme,ThresholdLabel,Threshold,FeatureOrder,Feature,Meaning,SelectedInBothSchemes
+SFFS threshold 0.001,0.001,0.001,1,MasseyStdDiff,Team1 minus Team2 difference in the standard deviation of pre-tournament Massey rankings; lower dispersion means ranking systems agree more.,TRUE
+SFFS threshold 0.001,0.001,0.001,2,OffEffDiff,Team1 minus Team2 difference in regular-season points scored per 100 possessions.,TRUE
+SFFS threshold 0.001,0.001,0.001,3,ConferenceStrengthDiff,Team1 minus Team2 difference in leave-one-team-out conference mean NetEff.,TRUE
+SFFS threshold 0.0005,0.0005,5e-04,1,MasseyStdDiff,Team1 minus Team2 difference in the standard deviation of pre-tournament Massey rankings; lower dispersion means ranking systems agree more.,TRUE
+SFFS threshold 0.0005,0.0005,5e-04,2,OffEffDiff,Team1 minus Team2 difference in regular-season points scored per 100 possessions.,TRUE
+SFFS threshold 0.0005,0.0005,5e-04,3,ConferenceStrengthDiff,Team1 minus Team2 difference in leave-one-team-out conference mean NetEff.,TRUE
+SFFS threshold 0.0005,0.0005,5e-04,4,AvgBlkDiff,Team1 minus Team2 difference in regular-season average blocks per game.,FALSE

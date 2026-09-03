@@ -1,0 +1,91 @@
+﻿SchemeKey,Scheme,ThresholdLabel,Model,ConfigID,Parameters,HeldOutSeason,SeasonBrier,SeasonLogLoss,SeasonAUC,N
+threshold_0005,SFFS threshold 0.0005,0.0005,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2019,0.177067873705197,0.535125434646571,0.813520871143376,67
+threshold_0005,SFFS threshold 0.0005,0.0005,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2021,0.198642232871171,0.581653648310833,0.78125,66
+threshold_0005,SFFS threshold 0.0005,0.0005,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2022,0.205976526040709,0.601580534112437,0.741964285714286,67
+threshold_0005,SFFS threshold 0.0005,0.0005,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2023,0.228480678222249,0.643238097539314,0.711574074074074,67
+threshold_0005,SFFS threshold 0.0005,0.0005,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2024,0.199851315816134,0.579587068762798,0.743217054263566,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2019,0.168271745069161,0.5111352832355,0.840290381125227,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2021,0.200832197706365,0.587247984146447,0.762867647058824,66
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2022,0.204188684769225,0.592145401783354,0.746428571428572,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2023,0.219163897872103,0.6271925879182,0.735185185185185,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2024,0.202194534135028,0.588704369844266,0.72093023255814,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2019,0.177210134374981,0.537110886064871,0.836660617059891,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2021,0.195824510791057,0.572622602544678,0.767463235294118,66
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2022,0.201998808951347,0.587952067904907,0.758928571428572,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2023,0.223941006164791,0.634713743984946,0.723148148148148,67
+threshold_0005,SFFS threshold 0.0005,0.0005,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2024,0.206153432509953,0.597455858607031,0.727713178294574,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Intercept,Intercept_001,None,2019,0.247493873914012,0.688131910170223,0.5,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Intercept,Intercept_001,None,2021,0.250261582184059,0.693673915587445,0.5,66
+threshold_0005,SFFS threshold 0.0005,0.0005,Intercept,Intercept_001,None,2022,0.249588023355846,0.69232348512088,0.5,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Intercept,Intercept_001,None,2023,0.256705687739723,0.706575694567361,0.5,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Intercept,Intercept_001,None,2024,0.252551336513371,0.698250379724559,0.5,67
+threshold_0005,SFFS threshold 0.0005,0.0005,LightGBM,LightGBM_012,nrounds=50; learning_rate=0.05; num_leaves=3; max_depth=3; min_data_in_leaf=20; feature_fraction=1; bagging_fraction=0.8; lambda_l1=0; lambda_l2=5,2019,0.179920177410838,0.542779959097777,0.816243194192377,67
+threshold_0005,SFFS threshold 0.0005,0.0005,LightGBM,LightGBM_012,nrounds=50; learning_rate=0.05; num_leaves=3; max_depth=3; min_data_in_leaf=20; feature_fraction=1; bagging_fraction=0.8; lambda_l1=0; lambda_l2=5,2021,0.199340009440141,0.585170235670127,0.768841911764706,66
+threshold_0005,SFFS threshold 0.0005,0.0005,LightGBM,LightGBM_012,nrounds=50; learning_rate=0.05; num_leaves=3; max_depth=3; min_data_in_leaf=20; feature_fraction=1; bagging_fraction=0.8; lambda_l1=0; lambda_l2=5,2022,0.199078072122542,0.585316366112852,0.747767857142858,67
+threshold_0005,SFFS threshold 0.0005,0.0005,LightGBM,LightGBM_012,nrounds=50; learning_rate=0.05; num_leaves=3; max_depth=3; min_data_in_leaf=20; feature_fraction=1; bagging_fraction=0.8; lambda_l1=0; lambda_l2=5,2023,0.231714835797193,0.651539389608888,0.706018518518518,67
+threshold_0005,SFFS threshold 0.0005,0.0005,LightGBM,LightGBM_012,nrounds=50; learning_rate=0.05; num_leaves=3; max_depth=3; min_data_in_leaf=20; feature_fraction=1; bagging_fraction=0.8; lambda_l1=0; lambda_l2=5,2024,0.206170896488857,0.596496856920983,0.724321705426356,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Logistic,Logistic_001,None,2019,0.168195548278053,0.508524167726529,0.832123411978222,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Logistic,Logistic_001,None,2021,0.204030155113425,0.597880433319581,0.761948529411765,66
+threshold_0005,SFFS threshold 0.0005,0.0005,Logistic,Logistic_001,None,2022,0.205854763596216,0.597277477945433,0.747321428571429,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Logistic,Logistic_001,None,2023,0.219618025279083,0.62829925166272,0.732407407407407,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Logistic,Logistic_001,None,2024,0.202504328942106,0.590076060567317,0.724806201550388,67
+threshold_0005,SFFS threshold 0.0005,0.0005,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2019,0.170053805970149,0.511704584416886,0.811705989110708,67
+threshold_0005,SFFS threshold 0.0005,0.0005,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2021,0.2000385,0.597083868724353,0.759650735294118,66
+threshold_0005,SFFS threshold 0.0005,0.0005,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2022,0.208457089552239,0.604210766207733,0.749553571428571,67
+threshold_0005,SFFS threshold 0.0005,0.0005,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2023,0.24945376119403,0.709758709827207,0.680555555555556,67
+threshold_0005,SFFS threshold 0.0005,0.0005,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2024,0.23607876119403,0.680035378071018,0.712693798449612,67
+threshold_0005,SFFS threshold 0.0005,0.0005,XGBoost,XGBoost_027,nrounds=150; max_depth=1; learning_rate=0.05; min_child_weight=1; subsample=1; colsample_bytree=0.75; reg_lambda=5; reg_alpha=0.1,2019,0.179197624997523,0.538980858342579,0.792649727767695,67
+threshold_0005,SFFS threshold 0.0005,0.0005,XGBoost,XGBoost_027,nrounds=150; max_depth=1; learning_rate=0.05; min_child_weight=1; subsample=1; colsample_bytree=0.75; reg_lambda=5; reg_alpha=0.1,2021,0.197011323366003,0.574598353697162,0.767003676470588,66
+threshold_0005,SFFS threshold 0.0005,0.0005,XGBoost,XGBoost_027,nrounds=150; max_depth=1; learning_rate=0.05; min_child_weight=1; subsample=1; colsample_bytree=0.75; reg_lambda=5; reg_alpha=0.1,2022,0.205533543084132,0.602558224740284,0.741964285714286,67
+threshold_0005,SFFS threshold 0.0005,0.0005,XGBoost,XGBoost_027,nrounds=150; max_depth=1; learning_rate=0.05; min_child_weight=1; subsample=1; colsample_bytree=0.75; reg_lambda=5; reg_alpha=0.1,2023,0.225219962542015,0.634299844283648,0.734722222222222,67
+threshold_0005,SFFS threshold 0.0005,0.0005,XGBoost,XGBoost_027,nrounds=150; max_depth=1; learning_rate=0.05; min_child_weight=1; subsample=1; colsample_bytree=0.75; reg_lambda=5; reg_alpha=0.1,2024,0.201190175751017,0.584944611863353,0.719961240310077,67
+threshold_001,SFFS threshold 0.001,0.001,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2019,0.179447458919539,0.538709203307497,0.791288566243195,67
+threshold_001,SFFS threshold 0.001,0.001,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2021,0.203071377706098,0.602456756490018,0.755055147058824,66
+threshold_001,SFFS threshold 0.001,0.001,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2022,0.202379966205822,0.592878410149617,0.747321428571429,67
+threshold_001,SFFS threshold 0.001,0.001,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2023,0.226024402777221,0.63821311732365,0.727777777777778,67
+threshold_001,SFFS threshold 0.001,0.001,CatBoost,CatBoost_004,iterations=100; depth=2; learning_rate=0.05; l2_leaf_reg=1; random_strength=0; bagging_temperature=0; rsm=0.75,2024,0.196513173075628,0.571586901615343,0.758236434108527,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2019,0.172601964062613,0.520146914190426,0.828493647912886,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2021,0.199512006062481,0.58328499185952,0.772058823529412,66
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2022,0.202029521452375,0.587641417971932,0.757142857142858,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2023,0.217554290308949,0.623187122159532,0.725925925925926,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetLinear,ElasticNetLinear_006,alpha=0; lambda=0.0316227766016838,2024,0.204461516412521,0.592974270040407,0.718023255813954,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2019,0.181469045266297,0.546118821989823,0.821234119782214,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2021,0.196329975636235,0.575311856756156,0.780330882352941,66
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2022,0.197821729310662,0.579093757023808,0.774107142857143,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2023,0.223633469084114,0.634810141422845,0.715740740740741,67
+threshold_001,SFFS threshold 0.001,0.001,ElasticNetQuadratic,ElasticNetQuadratic_007,alpha=0; lambda=0.1,2024,0.205326071284588,0.594268873343065,0.721899224806201,67
+threshold_001,SFFS threshold 0.001,0.001,Intercept,Intercept_001,None,2019,0.247493873914012,0.688131910170223,0.5,67
+threshold_001,SFFS threshold 0.001,0.001,Intercept,Intercept_001,None,2021,0.250261582184059,0.693673915587445,0.5,66
+threshold_001,SFFS threshold 0.001,0.001,Intercept,Intercept_001,None,2022,0.249588023355846,0.69232348512088,0.5,67
+threshold_001,SFFS threshold 0.001,0.001,Intercept,Intercept_001,None,2023,0.256705687739723,0.706575694567361,0.5,67
+threshold_001,SFFS threshold 0.001,0.001,Intercept,Intercept_001,None,2024,0.252551336513371,0.698250379724559,0.5,67
+threshold_001,SFFS threshold 0.001,0.001,LightGBM,LightGBM_015,nrounds=600; learning_rate=0.02; num_leaves=3; max_depth=4; min_data_in_leaf=10; feature_fraction=0.75; bagging_fraction=0.8; lambda_l1=0.1; lambda_l2=5,2019,0.192770803885974,0.569557007217028,0.760435571687841,67
+threshold_001,SFFS threshold 0.001,0.001,LightGBM,LightGBM_015,nrounds=600; learning_rate=0.02; num_leaves=3; max_depth=4; min_data_in_leaf=10; feature_fraction=0.75; bagging_fraction=0.8; lambda_l1=0.1; lambda_l2=5,2021,0.192335323509273,0.578941950937338,0.773897058823529,66
+threshold_001,SFFS threshold 0.001,0.001,LightGBM,LightGBM_015,nrounds=600; learning_rate=0.02; num_leaves=3; max_depth=4; min_data_in_leaf=10; feature_fraction=0.75; bagging_fraction=0.8; lambda_l1=0.1; lambda_l2=5,2022,0.197564330134164,0.586498952395721,0.759821428571429,67
+threshold_001,SFFS threshold 0.001,0.001,LightGBM,LightGBM_015,nrounds=600; learning_rate=0.02; num_leaves=3; max_depth=4; min_data_in_leaf=10; feature_fraction=0.75; bagging_fraction=0.8; lambda_l1=0.1; lambda_l2=5,2023,0.22719384078846,0.63870314792099,0.702777777777778,67
+threshold_001,SFFS threshold 0.001,0.001,LightGBM,LightGBM_015,nrounds=600; learning_rate=0.02; num_leaves=3; max_depth=4; min_data_in_leaf=10; feature_fraction=0.75; bagging_fraction=0.8; lambda_l1=0.1; lambda_l2=5,2024,0.197185950553772,0.581268714092832,0.765503875968992,67
+threshold_001,SFFS threshold 0.001,0.001,Logistic,Logistic_001,None,2019,0.171345609519188,0.51530970061006,0.82940108892922,67
+threshold_001,SFFS threshold 0.001,0.001,Logistic,Logistic_001,None,2021,0.204390620534365,0.597982675487185,0.767463235294118,66
+threshold_001,SFFS threshold 0.001,0.001,Logistic,Logistic_001,None,2022,0.20410101153548,0.592866133125211,0.754464285714286,67
+threshold_001,SFFS threshold 0.001,0.001,Logistic,Logistic_001,None,2023,0.218419973782098,0.625010275071829,0.723148148148148,67
+threshold_001,SFFS threshold 0.001,0.001,Logistic,Logistic_001,None,2024,0.204762301813571,0.594473831756082,0.716085271317829,67
+threshold_001,SFFS threshold 0.001,0.001,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2019,0.185391776119403,0.547067832692994,0.76043557168784,67
+threshold_001,SFFS threshold 0.001,0.001,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2021,0.203278424242424,0.692490808120727,0.750919117647059,66
+threshold_001,SFFS threshold 0.001,0.001,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2022,0.192453149253731,0.568728219264446,0.7875,67
+threshold_001,SFFS threshold 0.001,0.001,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2023,0.263639641791045,0.752273439513816,0.679166666666667,67
+threshold_001,SFFS threshold 0.001,0.001,RandomForest,RandomForest_009,mtry=1; nodesize=15; maxnodes=24; ntree=1000,2024,0.220430910447761,0.646822206435942,0.731589147286822,67
+threshold_001,SFFS threshold 0.001,0.001,XGBoost,XGBoost_003,nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1,2019,0.176533366108381,0.538111221222112,0.816243194192377,67
+threshold_001,SFFS threshold 0.001,0.001,XGBoost,XGBoost_003,nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1,2021,0.194789993761811,0.584595823685719,0.776654411764706,66
+threshold_001,SFFS threshold 0.001,0.001,XGBoost,XGBoost_003,nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1,2022,0.208898883575138,0.606274166503261,0.735714285714286,67
+threshold_001,SFFS threshold 0.001,0.001,XGBoost,XGBoost_003,nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1,2023,0.21558831271794,0.617469560864871,0.746759259259259,67
+threshold_001,SFFS threshold 0.001,0.001,XGBoost,XGBoost_003,nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1,2024,0.202890874050396,0.596758535954414,0.746608527131783,67
+threshold_001,SFFS threshold 0.001,0.001,Blend,Blend_009,0.50*ElasticNetLinear + 0.50*XGBoost,2019,0.171582329890893,0.523645782740341,0.843920145190562,67
+threshold_001,SFFS threshold 0.001,0.001,Blend,Blend_009,0.50*ElasticNetLinear + 0.50*XGBoost,2021,0.193520348718431,0.571020454267418,0.778492647058824,66
+threshold_001,SFFS threshold 0.001,0.001,Blend,Blend_009,0.50*ElasticNetLinear + 0.50*XGBoost,2022,0.201891716353083,0.589751160974057,0.752678571428572,67
+threshold_001,SFFS threshold 0.001,0.001,Blend,Blend_009,0.50*ElasticNetLinear + 0.50*XGBoost,2023,0.212815871156121,0.611349649012258,0.759259259259259,67
+threshold_001,SFFS threshold 0.001,0.001,Blend,Blend_009,0.50*ElasticNetLinear + 0.50*XGBoost,2024,0.20005198653493,0.58568384495887,0.749031007751938,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Blend,Blend_083,0.80*ElasticNetLinear + 0.20*ElasticNetQuadratic,2019,0.169152363302508,0.514826821431176,0.847549909255899,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Blend,Blend_083,0.80*ElasticNetLinear + 0.20*ElasticNetQuadratic,2021,0.19918605034047,0.58212816600249,0.761948529411765,66
+threshold_0005,SFFS threshold 0.0005,0.0005,Blend,Blend_083,0.80*ElasticNetLinear + 0.20*ElasticNetQuadratic,2022,0.203295427770386,0.59016553926424,0.751785714285715,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Blend,Blend_083,0.80*ElasticNetLinear + 0.20*ElasticNetQuadratic,2023,0.219808057815697,0.627579319727745,0.737962962962963,67
+threshold_0005,SFFS threshold 0.0005,0.0005,Blend,Blend_083,0.80*ElasticNetLinear + 0.20*ElasticNetQuadratic,2024,0.20268134968213,0.589718468138358,0.724806201550388,67
