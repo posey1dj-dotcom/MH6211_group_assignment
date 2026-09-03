@@ -28,12 +28,14 @@ MH6211_group_assignment/
 │   ├── descriptive_statistics_analysis.R
 │   ├── men_baseline_logistic_analysis.R
 │   ├── men_sffs_feature_selection.R
-│   └── prepare_men_sffs_selected_datasets.R
+│   ├── prepare_men_sffs_selected_datasets.R
+│   └── men_multi_model_tuning.R
 ├── report/
 │   ├── descriptive_analysis_summary.md
 │   ├── men_baseline_analysis.md
 │   ├── men_sffs_feature_selection.md
 │   ├── men_sffs_threshold_0005.md
+│   ├── men_multi_model_tuning.md
 │   └── methodology_summary_for_feishu.md
 ├── result/
 │   ├── correlation_men.csv
@@ -68,7 +70,9 @@ MH6211_group_assignment/
 │   ├── men_sffs_threshold_001_test_2026.csv
 │   ├── men_sffs_threshold_0005_train_validation.csv
 │   ├── men_sffs_threshold_0005_test_2026.csv
-│   └── men_sffs_selected_feature_datasets.xlsx
+│   ├── men_sffs_selected_feature_datasets.xlsx
+│   ├── men_model_tuning_*.csv
+│   └── men_multi_model_tuning.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
 ```
@@ -156,6 +160,14 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 
 每张表均含 `Scheme`、`ThresholdLabel` 和数值型 `Threshold` 标记。历史表另含 `Season`、`Split` 和 `Outcome`；Test 表另含 `ID`、`Team1` 和 `Team2`，不含 Outcome。**只有名称以 `Diff` 结尾的列是模型预测变量，其余均为元数据。** `men_sffs_scheme_guide.csv` 汇总两套方案，`men_sffs_selected_feature_dictionary.csv` 解释全部入选变量，格式化工作簿为 `men_sffs_selected_feature_datasets.xlsx`。
 
+### 男子多模型调优
+
+对两套冻结的 SFFS 特征方案分别比较 Intercept、Logistic、线性 Elastic Net、含平方项/交互项的 Elastic Net、Random Forest、XGBoost、LightGBM、CatBoost，并在每套方案最强的三个基础模型之间搜索两两概率 Blend。模型和超参数均按 2017–2024 expanding-window pooled OOF Brier 排名；2025 只做冻结诊断，不参与选择。
+
+最终 OOF 冠军为阈值 0.001 的 `0.50 × ElasticNetLinear + 0.50 × XGBoost`，使用 `MasseyStdDiff + OffEffDiff + ConferenceStrengthDiff`。其总体 OOF Brier 为 **0.195980**，相对同特征 Logistic 改善 **0.004613**，超过 `0.001` 实用改善门槛；冻结 2025 Brier 为 **0.179359**。最终用 2017–2025 重拟合后生成 2,278 条 2026 候选对阵概率。
+
+核心输出为 `result/men_model_tuning_best_by_model.csv`、`result/men_model_tuning_validation_2025_performance.csv`、`result/men_model_tuning_final_selection.csv` 和可直接提交的 `result/men_model_tuning_submission_2026.csv`；全部结果汇总在 `result/men_multi_model_tuning.xlsx`。三份较大的逐场预测另提供 `.csv.gz` 压缩版，便于 GitHub 下载。完整方法、参数、排名与泄漏检查见 [`report/men_multi_model_tuning.md`](report/men_multi_model_tuning.md)。
+
 ## R 环境
 
 目标环境：
@@ -173,7 +185,7 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 - renv 1.2.4
 - CatBoost 1.2.10
 
-脚本默认执行严格版本检查。当前提交的结果文件通过 R 4.6.1 兼容审计运行生成，其中实际分析使用精确版本 `data.table 1.18.4`；正式课程复现建议在上述 R 4.6.0 环境重新运行。
+`men_multi_model_tuning.R` 会在运行前严格核对 R 和全部软件包版本。本次多模型结果已在上述精确版本环境中实际运行完成，环境审计见 `result/men_model_tuning_environment.csv`。
 
 ## 运行方法
 
@@ -237,6 +249,15 @@ source("code/prepare_men_sffs_selected_datasets.R")
 ```
 
 该脚本会核对两次 SFFS 选择结果，分别输出 2017–2025 Train/Validation 和 2026 Test 表，并检查行数、缺失值、Outcome、赛季切分、ID 唯一性及 Team1 < Team2。
+
+10. 在指定的精确 R 环境中运行多模型调优：
+
+```r
+Sys.setenv(NCAA_MODEL_TUNING_OUTPUT_DIR = "result")
+source("code/men_multi_model_tuning.R")
+```
+
+该脚本会同时分析两套 SFFS 方案，执行时间顺序 OOF 调优、冻结 2025 诊断和 2026 重拟合预测，并严格检查输入行数、特征、Outcome、预测概率、配置成功状态及包版本。格式化 Excel 汇总随仓库提供。
 
 ## 数据说明
 

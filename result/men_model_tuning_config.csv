@@ -1,0 +1,11 @@
+﻿Setting,Value
+Primary metric,Pooled OOF Brier Score
+Train seasons,2017-2024; 2020 absent
+Held-out CV seasons,"2019, 2021, 2022, 2023, 2024"
+Frozen validation season,2025
+Test season,2026
+Master seed,20260903
+Threads per model,1
+Practical Brier improvement flag,0.001
+2025 role,Diagnostic only; never used in tuning/ranking/blend weights
+2026 refit data,2017-2025 after all choices were frozen
