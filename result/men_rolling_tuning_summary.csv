@@ -1,0 +1,6 @@
+﻿Result,MeanRollingBrier,SDRollingBrier,PooledOOFBrier,ElasticNetWeight,XGBoostWeight,Parameters,Brier2025,ImprovementVsCurrent5050
+Best overall ensemble,0.195967903798746,0.0153271877697324,0.195974931660399,0.52,0.48,Current parameters; 0.52*ElasticNet + 0.48*XGBoost,0.178835125072675,4.54673194599797e-06
+Current 50/50 baseline,0.195972450530692,0.0152992804436417,0.195979792152884,0.5,0.5,ElasticNet[alpha=0; lambda=0.0316227766016838]; XGBoost[nrounds=600; max_depth=1; learning_rate=0.05; min_child_weight=10; subsample=0.8; colsample_bytree=0.75; reg_lambda=1; reg_alpha=0.1],0.179358782052447,0
+Tuned-components ensemble,0.196842512909008,0.0158467420283892,0.196851889463193,0.5,0.5,0.50*Best ElasticNet + 0.50*Best XGBoost,0.178243281435731,-0.000870062378316078
+Best ElasticNet,0.199231859659788,0.0164325706120025,0.199231020898103,1,0,alpha=0; lambda=0.0316227766016838,0.169324331911883,-0.00325940912909606
+Best XGBoost,0.199255416863486,0.0165787244255271,0.199274957756482,0,1,nrounds=300; max_depth=2; learning_rate=0.045; min_child_weight=3; subsample=1; colsample_bytree=0.7; reg_lambda=40; reg_alpha=0.1,0.190784191947485,-0.00328296633279412

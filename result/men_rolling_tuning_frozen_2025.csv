@@ -1,0 +1,6 @@
+﻿Model,Brier2025
+Current 50/50 baseline,0.179358782052447
+Best ElasticNet,0.169324331911883
+Best XGBoost,0.190784191947485
+Tuned-components ensemble,0.178243281435731
+Best overall ensemble,0.178835125072675

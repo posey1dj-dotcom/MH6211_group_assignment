@@ -1,0 +1,14 @@
+﻿Setting,Value
+Fixed features,"MasseyStdDiff, OffEffDiff, ConferenceStrengthDiff"
+Selection metric,Equal-weight mean of the five held-out season Brier scores
+Train seasons,2017-2024; 2020 absent
+Rolling held-out seasons,"2019, 2021, 2022, 2023, 2024"
+Frozen validation season,2025
+ElasticNet configurations,91
+XGBoost coarse configurations,241
+XGBoost local configurations,121
+Coarse ensemble weight step,0.05 from 0 to 1
+Local ensemble weight step,0.01 around the best coarse weight
+Master seed,20260903
+Threads per XGBoost fit,1
+2025 policy,Used exactly once after all parameters and weights were frozen

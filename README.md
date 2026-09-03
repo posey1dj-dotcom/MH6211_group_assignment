@@ -33,13 +33,15 @@ MH6211_group_assignment/
 │   ├── men_baseline_logistic_analysis.R
 │   ├── men_sffs_feature_selection.R
 │   ├── prepare_men_sffs_selected_datasets.R
-│   └── men_multi_model_tuning.R
+│   ├── men_multi_model_tuning.R
+│   └── men_rolling_elasticnet_xgboost_tuning.R
 ├── report/
 │   ├── descriptive_analysis_summary.md
 │   ├── men_baseline_analysis.md
 │   ├── men_sffs_feature_selection.md
 │   ├── men_sffs_threshold_0005.md
 │   ├── men_multi_model_tuning.md
+│   ├── men_rolling_elasticnet_xgboost_optimization.md
 │   └── methodology_summary_for_feishu.md
 ├── result/
 │   ├── correlation_men.csv
@@ -76,6 +78,7 @@ MH6211_group_assignment/
 │   ├── men_sffs_threshold_0005_test_2026.csv
 │   ├── men_sffs_selected_feature_datasets.xlsx
 │   ├── men_model_tuning_*.csv
+│   ├── men_rolling_tuning_*.csv
 │   └── men_multi_model_tuning.xlsx
 ├── data/                         # 原始 Kaggle 数据，不提交到 GitHub
 └── MH6211_group_assignment.Rproj
@@ -172,6 +175,12 @@ Baseline 2 使用 `SeedDiff + NetEffDiff + SOSDiff + EloDiff`。在 2025 Validat
 
 核心输出为 `result/men_model_tuning_best_by_model.csv`、`result/men_model_tuning_validation_2025_performance.csv`、`result/men_model_tuning_final_selection.csv` 和可直接提交的 `result/men_model_tuning_submission_2026.csv`；全部结果汇总在 `result/men_multi_model_tuning.xlsx`。三份较大的逐场预测另提供 `.csv.gz` 压缩版，便于 GitHub 下载；可转发的完整结果包为 `result/MH6211_men_multi_model_tuning_results.zip`。完整方法、参数、排名与泄漏检查见 [`report/men_multi_model_tuning.md`](report/men_multi_model_tuning.md)。
 
+#### 固定三特征的 Rolling 优化
+
+在不增加任何特征或模型的前提下，进一步将选择指标改为五个 held-out 赛季 Brier 的等权平均，并重新搜索 ElasticNet、XGBoost 和融合权重。现有 folds 本来已经是 2017–2018→2019、2017–2019→2021，依次扩展到 2024。
+
+当前 50/50 的 Mean Rolling Brier 为 **0.195972**；最佳权重为当前参数下 `0.52 ElasticNet + 0.48 XGBoost`，Mean Rolling Brier 为 **0.195968**，改善仅 **0.00000455**，不具有实际意义。重新调参后的两个单模型以 50/50 融合时为 0.196843，未超过当前模型。因此本轮建议保留当前模型，不根据 2025 结果反向调参。完整结果见 [`report/men_rolling_elasticnet_xgboost_optimization.md`](report/men_rolling_elasticnet_xgboost_optimization.md) 和 `result/men_rolling_tuning_*.csv`。
+
 ## R 环境
 
 目标环境：
@@ -262,6 +271,15 @@ source("code/men_multi_model_tuning.R")
 ```
 
 该脚本会同时分析两套 SFFS 方案，执行时间顺序 OOF 调优、冻结 2025 诊断和 2026 重拟合预测，并严格检查输入行数、特征、Outcome、预测概率、配置成功状态及包版本。格式化 Excel 汇总随仓库提供。
+
+11. 固定三项特征，仅优化 Rolling 验证、ElasticNet/XGBoost 参数和融合权重：
+
+```r
+Sys.setenv(NCAA_ROLLING_TUNING_OUTPUT_DIR = "result")
+source("code/men_rolling_elasticnet_xgboost_tuning.R")
+```
+
+该脚本以五个赛季 Brier 的等权平均作为唯一选择指标；先完成全部参数和权重选择，再使用完整 2017–2024 训练并一次性评估冻结的 2025。
 
 ## 数据说明
 
